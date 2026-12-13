@@ -63,6 +63,12 @@ export const useAuthStore = defineStore("auth", {
       this.currentUserId = user.id
       return toPublicUser(user)
     },
+    async loginWithGoogleToken(token: string): Promise<PublicUser> {
+      const user = await authService.loginWithToken(token, true)
+      useUserStore().upsert(user)
+      this.currentUserId = user.id
+      return toPublicUser(user)
+    },
     logout() {
       this.currentUserId = null
       authService.clearSession()

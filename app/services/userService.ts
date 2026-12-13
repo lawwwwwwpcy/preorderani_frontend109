@@ -38,7 +38,7 @@ export const userService = {
       fullName,
       contactNumber: profileText(record, "user_phone", "phone", "contact_number", "contactNumber"),
       location: profileText(record, "user_location", "location"),
-      profileImage: profileText(record, "profile_image", "profileImage", "user_photo", "photo_url", "avatar"),
+      profileImage: profileText(record, "profile_picture", "profile_image", "profileImage", "user_photo", "photo_url", "avatar"),
     }
   },
 
@@ -49,6 +49,7 @@ export const userService = {
     if (patch.location !== undefined) body.user_location = patch.location.trim()
     if (patch.farmingExperience !== undefined) body.farming_experience = patch.farmingExperience.trim()
     if (patch.bio !== undefined) body.about_farm = patch.bio.trim()
+    if (patch.profileImage !== undefined) body.profile_picture = patch.profileImage
 
     await apiRequest<unknown>("/users/me", { method: "PATCH", body })
     const [profile, lookups] = await Promise.all([

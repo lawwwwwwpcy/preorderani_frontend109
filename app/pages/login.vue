@@ -3,6 +3,7 @@ definePageMeta({ layout: 'auth', middleware: ['guest'] })
 useHead({ title: 'Log in · PreOrderAni' })
 
 const route = useRoute()
+import { authService } from '~/services/authService'
 const { store, safeRedirect } = useAuth()
 const toast = useToast()
 
@@ -17,6 +18,12 @@ const registeredRole = computed(() => route.query.registeredRole === 'farmer' ||
 const registeredId = computed(() => typeof route.query.registered === 'string'
   ? formatAccountId(route.query.registered, registeredRole.value)
   : '')
+
+const config = useRuntimeConfig()
+const googleError = computed(() => route.query.error === 'google' ? 'Google sign-in did not finish. Please try again.' : '')
+const continueWithGoogle = () => {
+  window.location.href = authService.googleLoginUrl(config.public.apiBase, 'consumer')
+}
 
 const submit = async () => {
   errors.email = email.value.trim() ? '' : 'Please enter your email address.'
@@ -56,6 +63,17 @@ const submit = async () => {
               <p>Your account ID is <b>{{ registeredId }}</b>. Log in to continue.</p>
             </div>
           </div>
+          <button type="button" class="google-button" @click="continueWithGoogle">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.21 3.31v2.77h3.57c2.08-1.91 3.28-4.73 3.28-8.09Z" />
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.15v2.84A11 11 0 0 0 12 23Z" />
+              <path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.15a11 11 0 0 0 0 9.88l3.69-2.84Z" />
+              <path fill="#EA4335" d="M12 5.36c1.62 0 3.06.56 4.21 1.64l3.15-3.15A10.55 10.55 0 0 0 12 1a11 11 0 0 0-9.85 6.06l3.69 2.84C6.71 7.29 9.14 5.36 12 5.36Z" />
+            </svg>
+            Continue with Google
+          </button>
+          <p v-if="googleError" class="field-error form-level" role="alert">{{ googleError }}</p>
+          <div class="signup-divider"><span>or</span></div>
           <form class="form-stack" novalidate @submit.prevent="submit">
             <AppInput v-model="email" label="Email address" type="email" placeholder="you@example.com" autocomplete="email" :error="errors.email" />
             <AppInput v-model="password" label="Password" type="password" placeholder="Enter your password" autocomplete="current-password" :error="errors.password" />
