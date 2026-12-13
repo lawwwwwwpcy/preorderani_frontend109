@@ -6,7 +6,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBase: 'https://preorderani-backend.onrender.com/api',
+      apiBase: 'https://preorderani-backend-109.onrender.com/api',
     },
   },
 
