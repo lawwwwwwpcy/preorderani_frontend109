@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Role } from '~/types/user'
+import { authService } from '~/services/authService'
 
 definePageMeta({ layout: 'auth', middleware: ['guest'] })
 useHead({ title: 'Create account · PreOrderAni' })
@@ -17,8 +18,9 @@ const loading = ref(false)
 const googleNotice = ref('')
 const emailFormVisible = ref(false)
 
+const config = useRuntimeConfig()
 const continueWithGoogle = () => {
-  googleNotice.value = 'Google sign-in is coming soon. For now, create an account with your email.'
+  window.location.href = authService.googleLoginUrl(config.public.apiBase, role.value)
 }
 
 const validate = () => {
@@ -57,6 +59,7 @@ const submit = async () => {
             <h1>Let’s get you started.</h1>
             <p>Create your account and connect with your local harvest.</p>
           </div>
+          <AppSelect v-model="role" label="I am a" :options="[{ label: 'Consumer', value: 'consumer' }, { label: 'Farmer', value: 'farmer' }]" />
           <button type="button" class="google-button" @click="continueWithGoogle">
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.21 3.31v2.77h3.57c2.08-1.91 3.28-4.73 3.28-8.09Z" />
@@ -81,7 +84,6 @@ const submit = async () => {
             <AppInput v-model="fullName" label="Full name" placeholder="Enter your full name" autocomplete="name" :error="errors.fullName" />
             <AppInput v-model="email" label="Email address" type="email" placeholder="you@example.com" autocomplete="email" :error="errors.email" />
             <AppInput v-model="password" label="Password" type="password" placeholder="Create a password" autocomplete="new-password" :error="errors.password" />
-            <AppSelect v-model="role" label="I am a" :options="[{ label: 'Consumer', value: 'consumer' }, { label: 'Farmer', value: 'farmer' }]" />
             <p v-if="errors.form" class="field-error form-level" role="alert">{{ errors.form }}</p>
             <AppButton type="submit" class="full" :loading="loading">Create your account <span aria-hidden="true">→</span></AppButton>
             <div class="auth-bottom">Already have an account? <button type="button" @click="navigateTo('/login')">Log in</button></div>
