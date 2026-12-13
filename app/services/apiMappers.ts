@@ -158,7 +158,7 @@ export function mapApiUser(payload: unknown, roles: RoleLookup[]): User {
     createdAt: text(value(record, "created_at", "createdAt")),
     contactNumber: text(value(record, "user_phone", "phone", "contact_number", "contactNumber")),
     location: text(value(record, "user_location", "location")),
-    profileImage: text(value(record, "profile_image", "profileImage", "user_photo", "photo_url", "avatar")),
+    profileImage: text(value(record, "profile_picture", "profile_image", "profileImage", "user_photo", "photo_url", "avatar")),
     farmName: text(value(record, "farm_name", "farmName")),
     farmingExperience: text(value(record, "farming_experience", "farmingExperience")),
     bio: text(value(record, "about_farm", "bio")),
@@ -225,7 +225,7 @@ export function mapApiHarvest(payload: unknown, lookups: ApiLookups): Harvest {
         contactNumber: text(value(record, "farmer_phone")) ?? text(farmer ? value(farmer, "user_phone", "phone") : undefined),
         location: text(value(record, "farmer_location")) ?? text(farmer ? value(farmer, "user_location", "location") : undefined),
         profileImage: text(value(record, "farmer_profile_image", "farmer_photo", "farmer_avatar"))
-          ?? text(farmer ? value(farmer, "profile_image", "profileImage", "user_photo", "photo_url", "avatar") : undefined),
+          ?? text(farmer ? value(farmer, "profile_picture", "profile_image", "profileImage", "user_photo", "photo_url", "avatar") : undefined),
       }
     : undefined
 

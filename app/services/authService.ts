@@ -57,6 +57,21 @@ export const authService = {
     return user
   },
 
+  /** Used after Login with Google: the backend sends back a token in the URL. */
+  async loginWithToken(token: string, remember = true): Promise<User> {
+    setAuthToken(token, remember)
+    try {
+      return await this.getProfile()
+    } catch (error) {
+      clearAuthToken()
+      throw error
+    }
+  },
+
+  googleLoginUrl(apiBase: string, role: Role): string {
+    return `${apiBase.replace(/\/$/, "")}/auth/google?role=${role}`
+  },
+
   async getProfile(): Promise<User> {
     const [profile, lookups] = await Promise.all([
       apiRequest<unknown>("/users/me"),
