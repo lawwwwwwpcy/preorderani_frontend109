@@ -9,3 +9,16 @@ dist
 !.env.example
 node_modules/
 node_modules - Copy/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+node_modules - Copy/
+
+# Nuxt generated files
+.nuxt/
+.output/
