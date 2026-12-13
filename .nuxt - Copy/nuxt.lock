@@ -1,0 +1,9 @@
+{
+  "pid": 24392,
+  "startedAt": 1797167223313,
+  "command": "dev",
+  "cwd": "C:/Users/USER/Desktop/IT 109_orig/preorderani_frontend109-main/preorderani_frontend109-main",
+  "port": 3000,
+  "hostname": "::1",
+  "url": "http://[::1]:3000"
+}

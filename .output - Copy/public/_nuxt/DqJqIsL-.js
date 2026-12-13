@@ -1,0 +1,1 @@
+import{E as u,a0 as n,z as a,af as i}from"./BO9Hfa3z.js";function d(s,o="consumer"){const r=u(),t=n();return a(()=>{const e=t.byId(i(s));if(!(!e||!r.user))return(o==="consumer"?e.consumerId:e.farmerId)===r.user.id?e:void 0})}export{d as u};

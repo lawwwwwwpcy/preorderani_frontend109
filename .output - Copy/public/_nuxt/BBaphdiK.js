@@ -1,0 +1,1 @@
+import{ao as u,E as a,n as t}from"./BO9Hfa3z.js";const n=u(r=>{const e=a();if(!e.isAuthenticated)return t({path:"/login",query:{redirect:r.fullPath}});if(e.role!=="consumer")return t("/unauthorized")});export{n as default};

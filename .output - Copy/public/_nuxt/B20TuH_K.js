@@ -1,0 +1,1 @@
+import{ao as a,E as u,n as t}from"./BO9Hfa3z.js";const i=a(r=>{const e=u();if(!e.isAuthenticated)return t({path:"/login",query:{redirect:r.fullPath}});if(e.role!=="farmer")return t("/unauthorized")});export{i as default};

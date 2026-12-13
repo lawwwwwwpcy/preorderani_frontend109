@@ -1,0 +1,1 @@
+import{_ as e}from"./BoG9mUaj.js";import{u as r}from"./D3-Yaf0m.js";import{e as t,o as i,i as m}from"./BO9Hfa3z.js";import"./75_ktNrh.js";import"./Cz4S7Jc6.js";import"./nBBDt55x.js";import"./DxDqorAE.js";import"./GYCnjbZW.js";const P=t({__name:"profile",setup(n){return r({title:"Profile & settings · PreOrderAni"}),(p,_)=>{const o=e;return i(),m(o)}}});export{P as default};
