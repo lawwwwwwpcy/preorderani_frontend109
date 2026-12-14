@@ -57,6 +57,24 @@ export const authService = {
     return user
   },
 
+  async requestPasswordReset(email: string): Promise<string> {
+    const response = await apiRequest<{ message?: string }>("/auth/forgot-password", {
+      method: "POST",
+      authenticated: false,
+      body: { user_email: email.trim().toLowerCase() },
+    })
+    return response?.message ?? "If that email is registered, a password reset link has been sent."
+  },
+
+  async resetPassword(token: string, newPassword: string): Promise<string> {
+    const response = await apiRequest<{ message?: string }>("/auth/reset-password", {
+      method: "POST",
+      authenticated: false,
+      body: { token, new_password: newPassword },
+    })
+    return response?.message ?? "Your password has been reset. You can now log in."
+  },
+
   /** Used after Login with Google: the backend sends back a token in the URL. */
   async loginWithToken(token: string, remember = true): Promise<User> {
     setAuthToken(token, remember)
